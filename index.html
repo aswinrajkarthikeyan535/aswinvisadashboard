@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Germany Student Visa & TH Köln BIS – Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --card: #111827;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --danger: #f97373;
+      --success: #4ade80;
+      --radius-lg: 18px;
+      --radius-full: 999px;
+      --shadow-soft: 0 18px 45px rgba(0,0,0,0.55);
+      --shadow-chip: 0 8px 20px rgba(0,0,0,0.5);
+      --transition-fast: 0.18s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 45%, #000 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Layout */
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(15,23,42,0.96), rgba(15,23,42,0.82));
+      border-bottom: 1px solid rgba(148,163,184,0.25);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.7rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 30%;
+      background: radial-gradient(circle at 30% 20%, #fbbf24, #f97316 55%, #b91c1c 100%);
+      box-shadow: 0 0 16px rgba(251,191,36,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #020617;
+    }
+
+    .brand-title {
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      font-size: 0.95rem;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      justify-content: flex-end;
+    }
+
+    .nav-btn {
+      font-size: 0.78rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-full);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: var(--transition-fast);
+      display: inline-flex;
+      gap: 0.35rem;
+      align-items: center;
+      box-shadow: none;
+    }
+
+    .nav-btn span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: var(--transition-fast);
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      color: #e5e7eb;
+      border-color: rgba(148,163,184,0.6);
+      background: rgba(15,23,42,0.9);
+      box-shadow: 0 10px 25px rgba(15,23,42,0.9);
+    }
+
+    .nav-btn.active span.dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.8rem 1.2rem 2.4rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      gap: 1.6rem;
+      margin-bottom: 2.2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 850px) {
+      .hero {
+        grid-template-columns: minmax(0,1fr);
+      }
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links {
+        justify-content: flex-start;
+      }
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(148,163,184,0.6);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.18), rgba(15,23,42,0.95));
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(56,189,248,0.7);
+    }
+
+    .hero-title {
+      font-size: clamp(1.7rem, 3vw, 2.1rem);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .hero-gradient {
+      background: linear-gradient(to right, #e5e7eb, #38bdf8);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 36rem;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .chip {
+      font-size: 0.7rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: var(--radius-full);
+      background: rgba(15,23,42,0.95);
+      border: 1px solid rgba(148,163,184,0.5);
+      box-shadow: var(--shadow-chip);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .hero-right {
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.22), rgba(15,23,42,0.98));
+      border-radius: 24px;
+      padding: 1.1rem 1rem;
+      border: 1px solid rgba(148,163,184,0.55);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(56,189,248,0.16), transparent 55%),
+        radial-gradient(circle at 80% 0%, rgba(236,72,153,0.12), transparent 55%);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .hero-right-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .status-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .status-card {
+      border-radius: 14px;
+      border: 1px solid rgba(148,163,184,0.6);
+      background: rgba(15,23,42,0.96);
+      padding: 0.55rem 0.65rem;
+      font-size: 0.7rem;
+    }
+
+    .status-label {
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .status-value {
+      font-size: 0.8rem;
+    }
+
+    .status-good {
+      color: var(--success);
+    }
+
+    .status-warn {
+      color: #fbbf24;
+    }
+
+    .hero-note {
+      font-size: 0.72rem;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 0.45rem 0.55rem;
+      border: 1px dashed rgba(148,163,184,0.7);
+      background: rgba(15,23,42,0.92);
+    }
+
+    .sections {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    section {
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, var(--accent-soft), rgba(15,23,42,0.98));
+      border: 1px solid rgba(148,163,184,0.7);
+      box-shadow: var(--shadow-soft);
+      padding: 1.3rem 1.2rem 1.4rem;
+    }
+
+    section h2 {
+      font-size: 1.05rem;
+      margin-bottom: 0.2rem;
+    }
+
+    section .tagline {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: minmax(0,1.5fr) minmax(0,1.3fr);
+      gap: 1.1rem;
+    }
+
+    @media (max-width: 850px) {
+      .grid-two {
+        grid-template-columns: minmax(0,1fr);
+      }
+    }
+
+    .card {
+      border-radius: 14px;
+      border: 1px solid rgba(148,163,184,0.7);
+      background: rgba(15,23,42,0.98);
+      padding: 0.9rem 0.85rem;
+      font-size: 0.8rem;
+    }
+
+    .card h3 {
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(148,163,184,0.75);
+      padding: 0.15rem 0.5rem;
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .badge-pill {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0.1rem;
+    }
+
+    li {
+      margin-bottom: 0.25rem;
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    li::before {
+      content: "•";
+      margin-top: 0.08rem;
+      color: var(--accent);
+      font-size: 0.85rem;
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .danger-text {
+      color: var(--danger);
+    }
+
+    .note {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    /* Q&A / FAQ using details */
+
+    details {
+      border-radius: 12px;
+      border: 1px solid rgba(148,163,184,0.7);
+      background: rgba(15,23,42,0.98);
+      margin-bottom: 0.55rem;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.8rem;
+      transition: border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    details[open] {
+      border-color: var(--accent);
+      box-shadow: 0 10px 30px rgba(15,23,42,0.9);
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.15), rgba(15,23,42,0.98));
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    summary::marker,
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .summary-title {
+      font-weight: 500;
+      font-size: 0.8rem;
+    }
+
+    .summary-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    details[open] .summary-icon {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .answer {
+      margin-top: 0.45rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .qa-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .code-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.7rem;
+      padding: 0.08rem 0.4rem;
+      border-radius: var(--radius-full);
+      background: rgba(15,23,42,0.95);
+      border: 1px solid rgba(148,163,184,0.7);
+      color: var(--accent);
+      display: inline-block;
+      margin-top: 0.35rem;
+    }
+
+    .step-list {
+      counter-reset: steps;
+      list-style: none;
+      padding-left: 0.1rem;
+    }
+
+    .step-list li {
+      position: relative;
+      padding-left: 1.4rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .step-list li::before {
+      counter-increment: steps;
+      content: counter(steps);
+      position: absolute;
+      left: 0;
+      top: 0.05rem;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.9);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.62rem;
+      color: var(--accent);
+      background: rgba(15,23,42,0.95);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    }
+
+    .stamp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      border-radius: var(--radius-full);
+      border: 1px dashed rgba(148,163,184,0.8);
+      padding: 0.14rem 0.5rem;
+      font-size: 0.7rem;
+      margin-top: 0.4rem;
+    }
+
+    .footer {
+      margin-top: 2.1rem;
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-align: center;
+      opacity: 0.75;
+    }
+
+    .footer strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navbar -->
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-logo">DE</div>
+        <div>
+          <div class="brand-title">Germany Study Visa – Helper</div>
+          <div class="brand-sub">VFS · Visa Validity · TH Köln BIS Q&amp;A</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-scroll="#overview">
+          <span class="dot"></span>
+          Overview
+        </button>
+        <button class="nav-btn" data-scroll="#validity">
+          <span class="dot"></span>
+          Visa Validity &amp; Renewal
+        </button>
+        <button class="nav-btn" data-scroll="#process">
+          <span class="dot"></span>
+          Full VFS Process
+        </button>
+        <button class="nav-btn" data-scroll="#interview">
+          <span class="dot"></span>
+          Interview Q&amp;A
+        </button>
+        <button class="nav-btn" data-scroll="#bis">
+          <span class="dot"></span>
+          TH Köln BIS Q&amp;A
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="overview" class="hero">
+      <div class="hero-left">
+        <div class="pill">
+          <span class="pill-dot"></span> Summer Intake · Student National Visa
+        </div>
+        <h1 class="hero-title">
+          From <span class="hero-gradient">VFS Appointment</span> to
+          <span class="hero-gradient">Visa Stamping</span> and TH Köln BIS Interview Prep.
+        </h1>
+        <p class="hero-sub">
+          This one-page dashboard is made for Indian students going to Germany for
+          <strong>Summer Intake</strong>. It covers:
+          <span class="highlight">visa validity</span>, 
+          <span class="highlight">renewal in Germany</span>, 
+          <span class="highlight">full VFS process</span>,
+          and <span class="highlight">sample interview answers for TH Köln – BIS track</span>.
+        </p>
+        <div class="hero-chips">
+          <div class="chip">
+            <span class="chip-dot"></span> National Visa (Type D)
+          </div>
+          <div class="chip">
+            <span class="chip-dot"></span> VFS → Embassy → Stamping
+          </div>
+          <div class="chip">
+            <span class="chip-dot"></span> Blocked Account &amp; APS Ready
+          </div>
+          <div class="chip">
+            <span class="chip-dot"></span> BIS – Digital Sciences @ TH Köln
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-right">
+        <div class="hero-right-inner">
+          <div class="status-title">Your Quick Status Checker</div>
+          <div class="status-grid">
+            <div class="status-card">
+              <div class="status-label">1. Visa Sticker Validity</div>
+              <div class="status-value status-good">
+                Usually <strong>3–6 months</strong> for entry to Germany.
+              </div>
+            </div>
+            <div class="status-card">
+              <div class="status-label">2. After Reaching Germany</div>
+              <div class="status-value status-warn">
+                Convert to <strong>Residence Permit (RP card)</strong>
+                before sticker expiry.
+              </div>
+            </div>
+            <div class="status-card">
+              <div class="status-label">3. Interview Difficulty</div>
+              <div class="status-value">
+                Mostly <strong>basic questions</strong> – motivation, course, finances.
+              </div>
+            </div>
+            <div class="status-card">
+              <div class="status-label">4. If You Answer Poorly?</div>
+              <div class="status-value">
+                One bad answer ≠ automatic rejection, but
+                <span class="danger-text">too many weak/contradicting answers</span>
+                can hurt your case.
+              </div>
+            </div>
+          </div>
+          <p class="hero-note">
+            This page is for your personal understanding. Always cross-check
+            with the latest information from the <strong>German Embassy / Consulate
+            and VFS website</strong>.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <div class="sections">
+      <!-- Visa Validity & Renewal -->
+      <section id="validity">
+        <h2>Visa Validity &amp; Renewal Once You Reach Germany</h2>
+        <p class="tagline">
+          What is on your passport, when it expires, and how you upgrade it to a longer stay.
+        </p>
+
+        <div class="grid-two">
+          <div class="card">
+            <div class="badge">
+              <span class="badge-pill"></span>
+              National Visa (Type D) – Before Travel
+            </div>
+            <h3>1. What is the validity of my German student visa?</h3>
+            <ul>
+              <li>
+                The visa stamped on your passport in India is usually valid for
+                <span class="highlight">3–6 months</span>.
+              </li>
+              <li>
+                This is mainly to allow you to <strong>enter Germany</strong> and
+                complete the process there.
+              </li>
+              <li>
+                The sticker will show:
+                <ul>
+                  <li>From: start date (earliest entry)</li>
+                  <li>Until: last day you can use this visa</li>
+                  <li>Number of entries (usually MULT for multiple)</li>
+                </ul>
+              </li>
+            </ul>
+            <p class="note">
+              Think of this like a <strong>temporary entry visa</strong>, 
+              not your full 2-year study permission.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="badge">
+              <span class="badge-pill"></span>
+              Residence Permit – After Arrival in Germany
+            </div>
+            <h3>2. Do I need to upgrade or renew it in Germany?</h3>
+            <ul>
+              <li>
+                Yes. After arriving, you must apply for a
+                <span class="highlight">Residence Permit (Aufenthaltstitel)</span>
+                at the local <strong>Ausländerbehörde</strong> (Foreigners' Office).
+              </li>
+              <li>
+                This Residence Permit is usually granted for
+                <strong>1–2 years</strong> at a time, depending on course duration
+                and documents.
+              </li>
+              <li>
+                You must apply for the Residence Permit
+                <strong>before your visa sticker expires</strong>.
+              </li>
+            </ul>
+            <p class="note">
+              Once you have the Residence Permit card, that becomes your main
+              permission to stay and study. You can renew it inside Germany as
+              long as you fulfill the conditions (enrolment, finances, etc.).
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-two" style="margin-top: 1rem;">
+          <div class="card">
+            <div class="badge">
+              <span class="badge-pill"></span>
+              Renewal / Extension Basics
+            </div>
+            <h3>3. How is renewal done in Germany?</h3>
+            <ul>
+              <li>Book an appointment at the local Ausländerbehörde.</li>
+              <li>Keep required documents ready:
+                <ul>
+                  <li>Valid passport</li>
+                  <li>Enrollment certificate from your university</li>
+                  <li>Proof of finances (blocked account, scholarship, etc.)</li>
+                  <li>Health insurance proof</li>
+                  <li>Biometric photo</li>
+                </ul>
+              </li>
+              <li>
+                They will extend your Residence Permit for the next period
+                (e.g., next 1–2 years).
+              </li>
+            </ul>
+            <p class="note">
+              You do <strong>not</strong> go back to India to renew a normal
+              student Residence Permit – it is handled in Germany.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="badge">
+              <span class="badge-pill"></span>
+              Interview &amp; Rejection Worries
+            </div>
+            <h3>4. If I don’t answer properly in visa interview, will I lose my visa?</h3>
+            <ul>
+              <li>
+                They usually ask <strong>simple, logical questions</strong> about:
+                <ul>
+                  <li>Why Germany?</li>
+                  <li>Why this course / university?</li>
+                  <li>Your background and future plans.</li>
+                  <li>Who is funding you?</li>
+                </ul>
+              </li>
+              <li>
+                One nervous or incomplete answer does <strong>not</strong> mean
+                automatic rejection.
+              </li>
+              <li>
+                But if your answers:
+                <ul>
+                  <li>Keep changing</li>
+                  <li>Do not match your documents</li>
+                  <li>Show no clear plan</li>
+                </ul>
+                then it can affect your visa decision.
+              </li>
+            </ul>
+            <p class="note">
+              Focus on being <strong>honest, consistent, and clear</strong>.
+              You are not expected to be perfect, just genuine.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full VFS Process -->
+      <section id="process">
+        <h2>Full German VFS Visa Process – From Start to Stamping</h2>
+        <p class="tagline">
+          Simple English explanation of APS → VFS → Embassy → Visa Stamping → Travel to Germany.
+        </p>
+
+        <div class="card" style="margin-bottom: 1rem;">
+          <h3>Big Picture Flow</h3>
+          <ul class="step-list">
+            <li>Get APS, admission, blocked account &amp; documents ready.</li>
+            <li>Book <strong>VFS National Visa – Student</strong> appointment.</li>
+            <li>Submit documents + biometrics at VFS.</li>
+            <li>VFS forwards your file to the German Embassy/Consulate.</li>
+            <li>Embassy verifies your documents, background, and finances.</li>
+            <li>Decision is made (approved / rejected / ask for more documents).</li>
+            <li>Visa sticker is printed and <strong>stamped</strong> in your passport.</li>
+            <li>Collect passport, book flight, and travel to Germany.</li>
+          </ul>
+          <div class="stamp-pill">
+            ✅ Final Step in India: <strong>Visa stamping on your passport</strong> before you fly.
+          </div>
+        </div>
+
+        <div class="grid-two">
+          <div class="card">
+            <div class="badge">
+              <span class="badge-pill"></span>
+              Step 1 – Prepare All Documents
+            </div>
+            <h3>1. Mandatory Documents</h3>
+            <ul>
+              <li>University admission letter (conditional or unconditional).</li>
+              <li>APS certificate (for Indian students where applicable).</li>
+              <li>Valid passport (at least 1 year validity).</li>
+              <li>Blocked account confirmation (e.g., €11,208 / year).</li>
+              <li>Travel health insurance (as required).</li>
+              <li>Academic documents – 10th, 12th, Bachelor degree + transcripts.</li>
+              <li>Language proof – IELTS / TOEFL / German, as per university.</li>
+              <li>Motivation letter and CV (preferably Europass format).</li>
+              <li>Visa application form + declaration form (signed).</li>
+            </ul>
+            <p class="note">
+              VFS will first check if your file is <strong>complete</strong>. Missing
+              documents can delay your application.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="badge">
+              <span class="badge-pill"></span>
+              Step 2 – Book VFS Appointment
+            </div>
+            <h3>2. VFS Appointment Booking</h3>
+            <ul>
+              <li>Go to the official <strong>VFS Global – Germany</strong> website.</li>
+              <li>Choose category: <strong>National Visa – Student</strong>.</li>
+              <li>Select your nearest VFS centre (Chennai, Bangalore, Mumbai, etc.).</li>
+              <li>Pick a slot and download the appointment confirmation.</li>
+            </ul>
+            <p class="note">
+              For Summer Intake, students usually apply between
+              <strong>October–January</strong>. Slots can fill fast in busy cities.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-two" style="margin-top: 1rem;">
+          <div class="card">
+            <div class="badge">
+              <span class="badge-pill"></span>
+              Step 3 – VFS Visit (Submission Day)
+            </div>
+            <h3>3. What Happens at VFS?</h3>
+            <ul>
+              <li>Gate security check and token.</li>
+              <li>Document verification at the counter.</li>
+              <li>Biometric data – fingerprints and photo.</li>
+              <li>Payment of visa fee (as per rules at that time).</li>
+              <li>Short basic questions, mostly about your documents.</li>
+            </ul>
+            <p class="note">
+              VFS staff <strong>do not decide</strong> your visa result. They only
+              collect and forward everything to the Embassy/Consulate.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="badge">
+              <span class="badge-pill"></span>
+              Step 4 – Embassy Processing &amp; Timeline
+            </div>
+            <h3>4. Embassy / Consulate Processing</h3>
+            <ul>
+              <li>Your file goes to the responsible Embassy/Consulate (e.g., Chennai, Mumbai).</li>
+              <li>They may verify:
+                <ul>
+                  <li>Your university admission.</li>
+                  <li>Your academic background.</li>
+                  <li>Your financial proof and blocked account.</li>
+                  <li>APS certificate and other authenticity checks.</li>
+                </ul>
+              </li>
+              <li>Sometimes they ask for extra documents or clarifications by email.</li>
+            </ul>
+            <p class="note">
+              Typical processing for Summer Intake: around
+              <strong>4–10 weeks</strong>, depending on workload and region.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-two" style="margin-top: 1rem;">
+          <div class="card">
+            <div class="badge">
+              <span class="badge-pill"></span>
+              Step 5 – Visa Decision &amp; Stamping
+            </div>
+            <h3>5. Approval &amp; Stamping</h3>
+            <ul>
+              <li>If approved, the Embassy instructs VFS to stamp your visa.</li>
+              <li>Your passport is taken for <strong>visa sticker printing</strong>.</li>
+              <li>The visa sticker shows:
+                <ul>
+                  <li>Type: D (National Visa)</li>
+                  <li>Purpose: Study</li>
+                  <li>From / until dates (validity period)</li>
+                  <li>Number of entries (usually MULT)</li>
+                </ul>
+              </li>
+            </ul>
+            <p class="note">
+              This is the <strong>stamping stage</strong>. Only after this you can
+              actually travel to Germany.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="badge">
+              <span class="badge-pill"></span>
+              Step 6 – Passport Collection &amp; Travel
+            </div>
+            <h3>6. Collect Your Passport &amp; Fly</h3>
+            <ul>
+              <li>You get SMS/email from VFS that your passport is ready.</li>
+              <li>Collect it in person or by courier (if you chose that option).</li>
+              <li>Check the sticker details carefully:
+                <ul>
+                  <li>Your name and passport number.</li>
+                  <li>Validity dates.</li>
+                  <li>Spelling mistakes (if any).</li>
+                </ul>
+              </li>
+              <li>Book flight and travel to Germany.</li>
+              <li>After arrival:
+                <ul>
+                  <li>Register your address (Anmeldung).</li>
+                  <li>Apply for Residence Permit at Ausländerbehörde.</li>
+                </ul>
+              </li>
+            </ul>
+            <p class="note">
+              Keep both your <strong>passport</strong> and your
+              <strong>blocked account &amp; enrollment documents</strong> ready
+              when applying for Residence Permit in Germany.
+            </p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1rem;">
+          <h3>Short One-Line Summary (Like YouTube Explanation)</h3>
+          <p style="font-size: 0.82rem; margin-top: 0.4rem; color: var(--muted);">
+            <strong>APS</strong> → VFS Slot → <strong>Documents &amp; Biometrics</strong> →
+            Embassy Checks → <strong>Visa Approval &amp; Stamping</strong> →
+            Fly to Germany → <strong>Residence Permit</strong> in Germany.
+          </p>
+        </div>
+      </section>
+
+      <!-- Interview Q&A -->
+      <section id="interview">
+        <h2>Visa Interview – Common Questions &amp; Easy Sample Answers</h2>
+        <p class="tagline">
+          These are simple English answers you can adapt to your own case.
+        </p>
+
+        <div class="card" style="margin-bottom: 1rem;">
+          <h3>How to Answer in the Interview</h3>
+          <ul>
+            <li>Keep answers <strong>short, clear, and to the point</strong>.</li>
+            <li>Make sure your answers <strong>match your documents</strong>.</li>
+            <li>Do not memorize like a robot – speak naturally.</li>
+            <li>Be honest if you don’t know something: “I’m not fully sure, but as I understood…”</li>
+          </ul>
+        </div>
+
+        <details open>
+          <summary>
+            <div class="summary-title">1. Why do you want to study in Germany?</div>
+            <div class="summary-icon">+</div>
+          </summary>
+          <div class="answer">
+            <div class="qa-label">Sample Answer</div>
+            I want to study in Germany because it offers
+            <strong>high-quality education with strong industry connections</strong>,
+            especially in the field of data and digital technologies. Public universities
+            focus more on practical learning and research, and the cost of education is
+            reasonable compared to other countries.  
+            Germany also has a strong job market for IT, analytics and digital business,
+            which is directly related to my long-term career plans.
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <div class="summary-title">2. Why this course and university?</div>
+            <div class="summary-icon">+</div>
+          </summary>
+          <div class="answer">
+            <div class="qa-label">Sample Answer</div>
+            I chose this course because it connects
+            <strong>business, data and information systems</strong>.
+            My background is in IT and analytics, and I want to move into roles such as
+            <strong>Business Analyst or Digital Transformation Consultant</strong>.
+            The curriculum of this university covers areas like data analytics, business
+            processes and information management, which match my goals.  
+            I also checked the modules and saw that they allow me to specialise in topics
+            like Business Information Systems and Analytics, which is exactly what I want.
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <div class="summary-title">3. Who is funding your studies?</div>
+            <div class="summary-icon">+</div>
+          </summary>
+          <div class="answer">
+            <div class="qa-label">Sample Answer</div>
+            My studies are funded by my parents and my blocked account.
+            I have opened a blocked account with the required amount for one year,
+            and my parents will support the remaining cost of living.
+            I have attached all the bank statements and salary slips to prove the source of funds.
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <div class="summary-title">4. What are your plans after completing your studies?</div>
+            <div class="summary-icon">+</div>
+          </summary>
+          <div class="answer">
+            <div class="qa-label">Sample Answer</div>
+            After completing my Master’s, I plan to gain some professional experience
+            in roles related to <strong>Business Information Systems and Analytics</strong>,
+            such as Business Analyst or BI Consultant.  
+            In the long term, I would like to work on digital transformation projects,
+            either in Germany or in collaboration with German companies, and later take
+            up leadership roles where I can combine my technical and business knowledge.
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <div class="summary-title">5. What if you don’t know some technical question?</div>
+            <div class="summary-icon">+</div>
+          </summary>
+          <div class="answer">
+            <div class="qa-label">How to Respond</div>
+            If you don’t know something, you can say:  
+            <em>
+              “I am not fully sure about the exact details, but as I understood from my
+              research and course description, this topic is about …”
+            </em>  
+            It’s better than giving a wrong or fake answer. They mainly check
+            <strong>honesty and clarity</strong>, not perfection.
+          </div>
+        </details>
+      </section>
+
+      <!-- TH Köln BIS Q&A -->
+      <section id="bis">
+        <h2>TH Köln – BIS Track (Business Information Systems) – Sample Answers</h2>
+        <p class="tagline">
+          Use these as a base and customise with your own projects, experience and goals.
+        </p>
+
+        <div class="grid-two">
+          <div class="card">
+            <div class="badge">
+              <span class="badge-pill"></span>
+              Course Motivation – BIS
+            </div>
+            <h3>1. Why did you choose the BIS specialization at TH Köln?</h3>
+            <div class="answer" style="margin-top: 0.4rem;">
+              <div class="qa-label">Sample Answer</div>
+              I chose the <strong>Business Information Systems (BIS)</strong> specialization
+              because it combines my existing IT background with my interest in
+              <strong>business strategy and analytics</strong>.  
+              In my previous studies and projects, I worked on data analytics and
+              digital solutions for process improvement. I realised that I don’t want
+              to focus only on programming; I want to understand how technology
+              supports <strong>business decisions, customer value and process efficiency</strong>.  
+              BIS at TH Köln gives me exactly that mix: information systems, business
+              processes, data-driven decision-making and digital transformation.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="badge">
+              <span class="badge-pill"></span>
+              Fit with Background
+            </div>
+            <h3>2. How does BIS match your previous education and experience?</h3>
+            <div class="answer" style="margin-top: 0.4rem;">
+              <div class="qa-label">Sample Answer</div>
+              My Bachelor’s in IT and my experience in data analytics / pre-sales /
+              business analysis already gave me a base in
+              <strong>databases, programming and analytics tools</strong>.  
+              I also worked on projects that required understanding client requirements,
+              analysing processes and presenting data insights.  
+              BIS builds directly on this by teaching me how to design and manage
+              <strong>information systems that support business goals</strong>. It is a
+              natural next step to move from pure technical execution to
+              <strong>business-oriented technology roles</strong>.
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-two" style="margin-top: 1rem;">
+          <div class="card">
+            <div class="badge">
+              <span class="badge-pill"></span>
+              Career Plan
+            </div>
+            <h3>3. What kind of jobs do you want after BIS?</h3>
+            <div class="answer" style="margin-top: 0.4rem;">
+              <div class="qa-label">Sample Answer</div>
+              After completing the BIS track, I want to work in roles such as
+              <strong>Business Analyst, BI Consultant, or Digital Transformation Consultant</strong>.  
+              In these roles, I can use both my technical skills and business knowledge
+              to connect management requirements with IT solutions – for example,
+              designing dashboards, improving business processes, or supporting data-driven decisions.  
+              Later in my career, I would like to move into
+              <strong>strategy or product-oriented roles</strong>, where I can lead
+              digital initiatives in organisations.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="badge">
+              <span class="badge-pill"></span>
+              Why TH Köln Specifically
+            </div>
+            <h3>4. Why TH Köln for BIS, not another university?</h3>
+            <div class="answer" style="margin-top: 0.4rem;">
+              <div class="qa-label">Sample Answer</div>
+              TH Köln is well-known for its <strong>application-oriented teaching</strong>
+              and strong industry connections, especially in the Digital Sciences programme.  
+              The structure of the course is flexible and allows students to choose
+              specializations like BIS along with other modules in analytics and
+              information management.  
+              I also liked that the programme is international, taught in English, and
+              located in a region with many companies in IT, consulting and industry.
+              This provides a better chance to connect my studies with real projects and internships.
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1rem;">
+          <h3>One-Line BIS Pitch (You Can Use in Any Answer)</h3>
+          <p style="font-size: 0.8rem; margin-top: 0.4rem; color: var(--muted);">
+            <strong>
+              “BIS at TH Köln is the bridge between my technical background in IT / analytics
+              and my goal to become a business-oriented technology professional who can design
+              and manage data-driven information systems for organisations.”
+            </strong>
+          </p>
+          <span class="code-tag">Use this line whenever they ask: “Why this course?”</span>
+        </div>
+      </section>
+
+      <div class="footer">
+        Built as a personal reference dashboard for
+        <strong>German Student Visa (Summer Intake)</strong> and
+        <strong>TH Köln – BIS track interview prep</strong>.  
+        Always verify latest rules on the official Embassy &amp; VFS websites.
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Simple smooth scroll + active state for navbar
+    const navButtons = document.querySelectorAll(".nav-btn");
+
+    navButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-scroll");
+        if (target) {
+          const el = document.querySelector(target);
+          if (el) {
+            window.scrollTo({
+              top: el.offsetTop - 72,
+              behavior: "smooth"
+            });
+          }
+        }
+
+        navButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    // Change active tab on scroll
+    const sections = document.querySelectorAll("main section[id]");
+    const onScroll = () => {
+      const scrollPos = window.scrollY + 90;
+      let currentId = "#overview";
+
+      sections.forEach(sec => {
+        if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+          currentId = "#" + sec.id;
+        }
+      });
+
+      navButtons.forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-scroll") === currentId);
+      });
+    };
+
+    document.addEventListener("scroll", onScroll);
+  </script>
+</body>
+</html>
